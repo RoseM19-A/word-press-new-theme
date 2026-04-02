@@ -1,0 +1,20 @@
+{
+  "name": "my_new_theme",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-css": "tailwindcss -i style-src.css -o assets/tailwind.css",
+    "build-zip": "powershell Compress-Archive -Force -Path index.php,header.php,functions.php,footer.php,Images,style.css -DestinationPath my_new_theme.zip"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.19"
+  }
+}

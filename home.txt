@@ -1,0 +1,48 @@
+<?php get_header() ?>
+
+<h1 class="text-blue-900"><?php the_title() ?></h1>
+
+<div class="flex flex-col justify-center align-top p-4">
+
+    <h2>My Blog</h2>
+
+    <?php if (have_posts()): ?>
+
+        <?php while (have_posts()): the_post(); ?>
+
+            <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+                <h2 class="text-lg text-green-700 py-4">
+                    <a href="<?php the_permalink(); ?>">
+                        <?php the_title(); ?>
+                    </a>
+                </h2>
+
+                <div class="text-normal p-2 text-gray-400 rounded">
+                    <span class="posted-on text-black">
+                        Created on: <?php echo get_the_date(); ?>
+                    </span>
+                    <span class="posted-by text-black">
+                        Created by: <?php the_author(); ?>
+                    </span>
+                </div>
+
+                <div class="mt-4 text-green-400">
+                    <?php the_excerpt(); ?>
+                </div>
+            </article>
+
+        <?php endwhile; ?>
+
+        <?php the_posts_navigation(); ?>
+
+    <?php else: ?>
+
+        <p>No posts found.</p>
+
+    <?php endif; ?>
+
+</div>
+
+<?php the_content() ?>
+
+<?php get_footer() ?>
